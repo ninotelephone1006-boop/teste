@@ -1,0 +1,1394 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t3bGfAGfGH4VrcSjGxiaDAKHYDMfPIeoKtVKe0A78fg='; style-src 'sha256-EFyT3uf8D/5t2Jj9GpZgJGA/lSw0eszwGl55FZ59TDw='; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08090a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BLACK VEIL">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<title>BLACK VEIL</title>
+<style>
+:root{--bg:#08090a;--s1:#0e1011;--s2:#141719;--line:#23272a;--line2:#33383c;--txt:#e4e6e7;--mute:#8b9296;--red:#8e2a2f;--red2:#c4686c;--amber:#b09a72;--ok:#aab4b0;
+--sans:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font:300 13.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:inherit;text-decoration-color:var(--line2);text-underline-offset:3px}
+h1{font-size:21px;font-weight:200;letter-spacing:.04em}
+h2,h3,.ref,th,.field>span,legend{font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+h3{margin:18px 0 8px;color:var(--mute)}
+small{display:block;color:var(--mute);font-size:11.5px}
+code,.mono,time{font-family:var(--mono);font-size:11.5px;font-variant-numeric:tabular-nums}
+.ref{color:var(--mute);font-family:var(--mono)}
+.boot{padding:40px;font:11px var(--mono);color:var(--mute)}
+:focus-visible{outline:1px solid var(--red2);outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 14px;background:var(--s2);color:var(--txt);border:1px solid var(--line2);border-radius:1px;font:400 11px var(--sans);letter-spacing:.09em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s;touch-action:manipulation}
+.btn:hover{background:#1c2023;border-color:#4a5155}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.primary{background:#43181b;border-color:var(--red)}
+.btn.primary:hover{background:#551d21}
+.btn.danger{color:#e0a8aa;border-color:#5c2326;background:transparent}
+.btn.ghost{background:transparent}
+.btn.small{min-height:28px;padding:3px 10px;font-size:10px}
+.btn.wide{width:100%;margin-top:8px}
+
+input,select,textarea{font:300 13.5px var(--sans);color:var(--txt);background:#0a0b0c;border:1px solid var(--line2);border-radius:1px;padding:8px 10px;width:100%;min-height:36px}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:#777f84;outline:none}
+input[type=checkbox]{width:17px;height:17px;min-height:0;flex:none;accent-color:var(--red)}
+.field{display:block;margin-top:14px;border:0}
+.field>span,legend{display:block;color:var(--mute);margin-bottom:5px}
+.checks label{display:flex;gap:10px;align-items:center;min-height:34px;cursor:pointer}
+fieldset .checks{max-height:210px;overflow:auto;border:1px solid var(--line);padding:2px 10px}
+.row{margin-top:10px}
+td .row{margin-top:0}
+.error{color:#e2999c;margin-top:10px;min-height:1em;font-size:12.5px}
+
+.gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+.gate-box{width:100%;max-width:420px;background:var(--s1);border:1px solid var(--line);border-top:2px solid var(--red);padding:30px 28px;animation:in .35s ease}
+.gate .brand{font-size:23px;font-weight:200;letter-spacing:.42em}
+.gate h1{margin:28px 0 6px;font-size:17px}
+.gate p{color:var(--mute);font-size:12.5px}
+.gate p.error{color:#e2999c}
+.gate .checks{margin-top:12px}
+.gate footer{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;font:10px var(--mono);color:#6d7478}
+
+.shell{display:grid;grid-template-columns:224px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+aside{grid-row:1/3;background:var(--s1);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow-y:auto;z-index:30}
+aside .brand{padding:19px 20px;border-bottom:1px solid var(--line);font-weight:200;font-size:16px;letter-spacing:.34em}
+aside .brand small{font:9.5px var(--mono);letter-spacing:.18em;margin-top:4px;color:var(--red2)}
+aside nav{flex:1;padding:10px 0}
+aside nav a{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;text-decoration:none;color:#b5bbbe;border-left:2px solid transparent;transition:background .15s}
+aside nav a:hover{background:var(--s2)}
+aside nav a.on{color:#fff;background:var(--s2);border-left-color:var(--red)}
+i[data-badge]{font:normal 10px var(--mono);background:#43181b;padding:0 6px}
+i[data-badge]:empty{display:none}
+.who{padding:14px 20px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.who strong{display:block;font-weight:500;letter-spacing:.12em}
+.who span{display:block;font:10.5px var(--mono);color:var(--mute)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;justify-content:space-between;background:rgba(8,9,10,.97);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 24px 0;min-height:calc(48px + env(safe-area-inset-top))}
+.session{font:10px var(--mono);letter-spacing:.12em;color:var(--mute);display:flex;align-items:center;gap:8px;margin-right:auto}
+.dot{width:6px;height:6px;border-radius:50%;background:#798a82}
+.clock{display:flex;gap:12px;color:var(--mute)}
+.clock b{color:var(--txt);font-weight:400}
+.menu-btn,.bottom,.scrim{display:none}
+.content{padding:22px 24px 48px;min-width:0}
+.content>div{animation:in .22s ease;max-width:1400px}
+@keyframes in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.actions,.row,.form-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.panel{border:1px solid var(--line);background:var(--s1);margin-bottom:14px;min-width:0}
+.panel>header{padding:9px 14px;border-bottom:1px solid var(--line);background:#101214;display:flex;justify-content:space-between}
+.panel>.body{padding:12px 14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:14px}
+.stat{background:var(--s1);padding:13px 15px;text-decoration:none}
+.stat:hover{background:var(--s2)}
+.stat span{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute)}
+.stat strong{display:block;font-size:30px;font-weight:200}
+.defs{display:grid;grid-template-columns:minmax(110px,38%) 1fr}
+.defs dt,.defs dd{padding:6px 0;border-bottom:1px solid #1a1d1f;min-width:0}
+.defs dt{color:var(--mute)}
+.notice{border:1px solid #5c2326;border-left-width:3px;padding:10px 14px;margin-bottom:14px;background:#140d0e}
+.notice.quiet{border-color:var(--line2);background:var(--s1);color:var(--mute);font-size:12px}
+.empty{color:var(--mute);font-style:italic;padding:6px 0}
+.count{font:10.5px var(--mono);color:var(--mute);margin-bottom:6px}
+.prose{white-space:pre-wrap}
+.plain{list-style:none}
+.plain li{padding:6px 0}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;color:var(--mute);font-size:9.5px;padding:7px 10px 7px 0;border-bottom:1px solid var(--line2)}
+td{padding:8px 10px 8px 0;border-bottom:1px solid #1a1d1f;vertical-align:top}
+tr.link{cursor:pointer;transition:background .12s}
+tr.link:hover{background:var(--s2)}
+td.strong{font-weight:500;letter-spacing:.04em}
+.tag{display:inline-block;border:1px solid var(--line2);padding:0 7px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#b5bbbe}
+.tag.ok{color:var(--ok);border-color:#46524d}
+.tag.warn{color:var(--amber);border-color:#5a4d36}
+.tag.bad{color:#e0a8aa;border-color:var(--red);background:#1c0d0f}
+.redacted{font:10px var(--mono);letter-spacing:.1em;color:var(--red2);background:repeating-linear-gradient(90deg,#1b1012 0 6px,#170e10 6px 8px);padding:1px 8px}
+
+.journal{font:11px/1.6 var(--mono);max-height:300px;overflow:auto}
+.journal div{display:grid;grid-template-columns:140px 110px 1fr;gap:10px;border-bottom:1px solid #151719;padding:3px 0}
+.journal b{font-weight:400;color:var(--red2)}
+.journal time{color:var(--mute)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.toolbar input{flex:2 1 240px;width:auto}
+.toolbar select{flex:1 1 150px;width:auto}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs a{padding:10px 16px;text-decoration:none;color:var(--mute);white-space:nowrap;border-bottom:2px solid transparent;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.tabs a.on{color:var(--txt);border-color:var(--red)}
+.document{border:1px solid var(--line2);padding:22px;max-width:820px;background:#0b0c0d}
+.classif{display:inline-block;border:1px solid var(--red);color:var(--red2);font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase;padding:2px 10px;margin-bottom:18px}
+
+.tree,.tree ul{list-style:none}
+.tree ul{margin-left:18px;padding-left:18px;border-left:1px solid var(--line2)}
+.tree li{margin-top:8px}
+.node{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.node a{display:grid;text-decoration:none;border:1px solid var(--line2);border-left:2px solid #555d61;padding:6px 14px;min-width:190px;background:var(--s2)}
+.node.r5 a{border-left-color:var(--red)}
+.node.r4 a{border-left-color:#7a484b}
+.node a small{text-transform:uppercase;letter-spacing:.12em;font-size:9.5px}
+.node a strong{font-weight:500;letter-spacing:.12em}
+.node a span{font:10.5px var(--mono);color:var(--mute)}
+.scroll{overflow-x:auto}
+.matrix th,.matrix td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.matrix th[scope=row],.matrix thead th:first-child{text-align:left;position:sticky;left:0;background:var(--s1);text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:300;color:var(--txt);min-width:170px}
+.matrix label{display:flex;justify-content:center;align-items:center;min-width:44px;min-height:32px}
+
+dialog{margin:auto;width:min(580px,calc(100vw - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);background:var(--s1);color:var(--txt);border:1px solid var(--line2);border-top:2px solid var(--red);overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:in .2s ease}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+.modal{padding:16px 18px 18px}
+.modal>header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.form-actions{justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;z-index:60;right:16px;bottom:16px;max-width:min(380px,calc(100vw - 32px));background:#181b1d;border:1px solid var(--line2);border-left:3px solid #798a82;padding:11px 16px;animation:in .2s ease}
+.toast.bad{border-left-color:#b6454b}
+
+/* Tablette */
+@media (max-width:1050px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Écrans étroits : menu coulissant, barre inférieure */
+@media (max-width:860px){
+.shell{display:block}
+aside{position:fixed;left:0;top:0;width:min(290px,84vw);transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility .22s;padding-top:env(safe-area-inset-top)}
+.menu-open aside{transform:none;visibility:visible}
+.menu-open{overflow:hidden}
+.menu-open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:25}
+aside nav a{min-height:48px}
+.menu-btn{display:inline-flex}
+.top{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));min-height:calc(56px + env(safe-area-inset-top))}
+.clock{flex-direction:column;gap:0;text-align:right}
+.content{padding:16px max(12px,env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.bottom{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--s1);border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom)}
+.bottom a{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;font-size:10px;text-decoration:none;color:var(--mute);border-top:2px solid transparent}
+.bottom a.on{color:#fff;border-top-color:var(--red);background:var(--s2)}
+.bottom i[data-badge]{position:absolute;top:4px;right:6px}
+.toast{bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media (max-width:720px){
+.grid thead{display:none}
+.grid,.grid tbody,.grid tr,.grid td{display:block;width:100%}
+.grid tr{border:1px solid var(--line);margin-bottom:8px;padding:6px 10px;background:#0b0c0d}
+.grid td{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:5px 0;border-bottom:1px solid #17191b}
+.grid td:last-child{border:0}
+.grid td::before{content:attr(data-label);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.grid td>span{min-width:0}
+.journal div{grid-template-columns:1fr auto;gap:0 8px}
+.journal span{grid-column:1/-1}
+.session{display:none}
+.clock{margin-left:auto}
+.document{padding:14px}
+.tree ul{margin-left:6px;padding-left:12px}
+.node a{min-width:160px}
+}
+@media (max-width:420px){.gate-box{padding:22px 18px}.stat strong{font-size:25px}}
+/* Cibles tactiles ; 16px évite le zoom automatique d'iOS */
+@media (pointer:coarse),(max-width:860px){
+.btn,.btn.small{min-height:44px}
+input,select,textarea{font-size:16px;min-height:46px}
+input[type=checkbox]{width:22px;height:22px;min-height:0}
+.checks label,.matrix label{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div id="app"><div class="boot">BLACK VEIL — initialisation</div></div>
+<noscript>JavaScript est requis.</noscript>
+<script>
+window.BV_STANDALONE=true;
+'use strict';
+/* Stockage IndexedDB et chiffrement local (WebCrypto). Aucune communication réseau. */
+const BV = {};
+
+BV.db = (() => {
+  const NAME = 'blackveil', VERSION = 1;
+  const STORES = { meta: 'key', accounts: 'agentId', records: 'id', authlog: 'id' };
+  let handle = null;
+  function open() {
+    if (handle) return Promise.resolve(handle);
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(NAME, VERSION);
+      req.onupgradeneeded = () => {
+        for (const [store, keyPath] of Object.entries(STORES))
+          if (!req.result.objectStoreNames.contains(store)) req.result.createObjectStore(store, { keyPath });
+      };
+      req.onsuccess = () => {
+        handle = req.result;
+        handle.onversionchange = () => { handle.close(); handle = null; };
+        resolve(handle);
+      };
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function run(stores, mode, fn) {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(stores, mode);
+      const out = fn(name => tx.objectStore(name));
+      tx.oncomplete = () => resolve(out && 'result' in out ? out.result : undefined);
+      tx.onerror = tx.onabort = () => reject(tx.error || new Error('Transaction annulée'));
+    });
+  }
+  return {
+    STORES,
+    get: (s, k) => run([s], 'readonly', st => st(s).get(k)),
+    all: s => run([s], 'readonly', st => st(s).getAll()),
+    put: (s, v) => run([s], 'readwrite', st => { st(s).put(v); }),
+    del: (s, k) => run([s], 'readwrite', st => { st(s).delete(k); }),
+    /* Écriture atomique : [{store, put}] ou [{store, del}] */
+    batch: ops => run(Object.keys(STORES), 'readwrite', st => {
+      for (const op of ops) op.put ? st(op.store).put(op.put) : st(op.store).delete(op.del);
+    }),
+    /* Remplacement intégral et atomique (importation, réinitialisation) */
+    replaceAll: dump => run(Object.keys(STORES), 'readwrite', st => {
+      for (const name of Object.keys(STORES)) {
+        st(name).clear();
+        for (const row of (dump[name] || [])) st(name).put(row);
+      }
+    })
+  };
+})();
+
+BV.crypto = (() => {
+  const ITERATIONS = 600000;
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const random = n => crypto.getRandomValues(new Uint8Array(n));
+  const b64 = buf => {
+    const bytes = new Uint8Array(buf); let s = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(s);
+  };
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+  async function derive(password, salt, iterations) {
+    const base = await crypto.subtle.importKey('raw', enc.encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations },
+      base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function seal(key, bytes, aad) {
+    const iv = random(12);
+    const params = { name: 'AES-GCM', iv }; if (aad) params.additionalData = enc.encode(aad);
+    return { iv: b64(iv), ct: b64(await crypto.subtle.encrypt(params, key, bytes)) };
+  }
+  async function unseal(key, box, aad) {
+    const params = { name: 'AES-GCM', iv: unb64(box.iv) }; if (aad) params.additionalData = enc.encode(aad);
+    return new Uint8Array(await crypto.subtle.decrypt(params, key, unb64(box.ct)));
+  }
+  const importDataKey = (raw, extractable) =>
+    crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, extractable, ['encrypt', 'decrypt']);
+
+  return {
+    ITERATIONS,
+    newDataKey: () => importDataKey(random(32), true),
+    /* La clé de données est enveloppée par une clé dérivée du mot de passe de chaque compte. */
+    async wrapKey(dataKey, password, agentId) {
+      const salt = random(16);
+      const kek = await derive(password, salt, ITERATIONS);
+      const raw = new Uint8Array(await crypto.subtle.exportKey('raw', dataKey));
+      const box = await seal(kek, raw, agentId); raw.fill(0);
+      return { salt: b64(salt), iterations: ITERATIONS, iv: box.iv, ct: box.ct };
+    },
+    async unwrapKey(wrap, password, agentId) {
+      const kek = await derive(password, unb64(wrap.salt), wrap.iterations);
+      const raw = await unseal(kek, wrap, agentId);
+      const key = await importDataKey(raw, true); raw.fill(0);
+      return key;
+    },
+    encryptRecord: async (key, id, obj) => Object.assign({ id }, await seal(key, enc.encode(JSON.stringify(obj)), id)),
+    decryptRecord: async (key, row) => JSON.parse(dec.decode(await unseal(key, row, row.id))),
+    async encryptBackup(passphrase, obj) {
+      const salt = random(16);
+      const key = await derive(passphrase, salt, ITERATIONS);
+      const box = await seal(key, enc.encode(JSON.stringify(obj)), 'BLACKVEIL-BACKUP-1');
+      return { format: 'BLACKVEIL-BACKUP', version: 1, createdAt: new Date().toISOString(),
+        salt: b64(salt), iterations: ITERATIONS, iv: box.iv, ct: box.ct };
+    },
+    async decryptBackup(passphrase, file) {
+      if (!file || file.format !== 'BLACKVEIL-BACKUP' || file.version !== 1) throw new Error('Format de sauvegarde non reconnu.');
+      if (!Number.isInteger(file.iterations) || file.iterations < 1 || file.iterations > 5000000) throw new Error('Paramètres de sauvegarde invalides.');
+      try {
+        const key = await derive(passphrase, unb64(file.salt), file.iterations);
+        return JSON.parse(dec.decode(await unseal(key, file, 'BLACKVEIL-BACKUP-1')));
+      } catch (e) { throw new Error('Phrase secrète incorrecte ou fichier altéré.'); }
+    }
+  };
+})();
+
+'use strict';
+/* Modèle de données, session, permissions et journalisation. */
+BV.RANKS = { 5: 'Directeur', 4: 'Bras droit', 3: 'Capo', 2: 'Lieutenant', 1: 'Agent' };
+BV.LEVELS = { 1: 'N1 — Restreint', 2: 'N2 — Réservé', 3: 'N3 — Confidentiel', 4: 'N4 — Secret', 5: 'N5 — Direction' };
+BV.PERMS = {
+  'agents.manage': 'Créer et modifier les dossiers d’agents',
+  'ops.create': 'Créer des opérations',
+  'ops.viewAll': 'Consulter toutes les opérations (dans la limite de l’habilitation)',
+  'ops.manage': 'Modifier toutes les opérations visibles',
+  'comms.official': 'Émettre des communications officielles',
+  'docs.create': 'Rédiger des documents',
+  'docs.manage': 'Modifier et supprimer les documents',
+  'org.manage': 'Modifier le rattachement hiérarchique',
+  'logs.view': 'Consulter les journaux et alertes de sécurité'
+};
+/* Réservées aux comptes administrateurs, non délégables par grade. */
+BV.ADMIN_PERMS = ['accounts.manage', 'permissions.manage', 'backup.manage'];
+BV.DEFAULT_MATRIX = {
+  5: Object.keys(BV.PERMS),
+  4: ['agents.manage', 'ops.create', 'ops.viewAll', 'ops.manage', 'comms.official', 'docs.create', 'docs.manage', 'org.manage', 'logs.view'],
+  3: ['ops.create', 'ops.viewAll', 'comms.official', 'docs.create'],
+  2: ['ops.create', 'docs.create'],
+  1: []
+};
+
+BV.state = { key: null, me: null, data: new Map(), accounts: [] };
+
+BV.uid = prefix => prefix + '-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
+BV.now = () => new Date().toISOString();
+BV.list = type => [...BV.state.data.values()].filter(r => r.type === type);
+BV.get = id => BV.state.data.get(id);
+BV.settings = () => BV.get('settings');
+BV.agents = () => BV.list('agent').sort((a, b) => b.rank - a.rank || a.codename.localeCompare(b.codename, 'fr'));
+BV.me = () => BV.get(BV.state.me);
+BV.codename = id => (BV.get(id) || {}).codename || 'INCONNU';
+BV.accountOf = id => BV.state.accounts.find(a => a.agentId === id);
+BV.isAdmin = () => !!BV.me() && BV.me().accountType === 'admin';
+
+BV.can = perm => {
+  const me = BV.me();
+  if (!me || me.status !== 'actif') return false;
+  if (me.accountType === 'admin') return true;
+  if (BV.ADMIN_PERMS.includes(perm)) return false;
+  return (BV.settings().matrix[me.rank] || []).includes(perm);
+};
+BV.cleared = level => !!BV.me() && BV.me().clearance >= level;
+BV.canEditAgent = agent => BV.isAdmin() || (BV.can('agents.manage') && agent.rank < BV.me().rank);
+BV.canSeeOp = op => BV.cleared(op.level) && (BV.can('ops.viewAll') || op.assigned.includes(BV.state.me) || op.createdBy === BV.state.me);
+BV.canEditOp = op => BV.canSeeOp(op) && (BV.can('ops.manage') || op.createdBy === BV.state.me || op.lead === BV.state.me);
+BV.canSeeMessage = m => {
+  const me = BV.state.me;
+  if (m.channel === 'privé') return m.from === me || m.to.includes(me);
+  return m.from === me || BV.cleared(m.level);
+};
+
+/* ---------- Persistance chiffrée ---------- */
+BV.channel = 'BroadcastChannel' in self ? new BroadcastChannel('blackveil') : null;
+BV.notifyTabs = () => BV.channel && BV.channel.postMessage('changed');
+
+BV.save = async (...records) => {
+  const rows = await Promise.all(records.map(r => BV.crypto.encryptRecord(BV.state.key, r.id, r)));
+  await BV.db.batch(rows.map(put => ({ store: 'records', put })));
+  records.forEach(r => BV.state.data.set(r.id, r));
+  BV.notifyTabs();
+};
+BV.remove = async id => { await BV.db.del('records', id); BV.state.data.delete(id); BV.notifyTabs(); };
+
+BV.reload = async () => {
+  const rows = await BV.db.all('records');
+  const items = await Promise.all(rows.map(r => BV.crypto.decryptRecord(BV.state.key, r)));
+  BV.state.data = new Map(items.map(r => [r.id, r]));
+  BV.state.accounts = await BV.db.all('accounts');
+};
+
+/* ---------- Journaux et alertes ---------- */
+BV.makeLog = (category, action, extra = {}) => Object.assign(
+  { id: BV.uid('LOG'), type: 'log', ts: BV.now(), actor: BV.state.me, category, action, target: null }, extra);
+BV.log = (category, action, extra) => BV.save(BV.makeLog(category, action, extra));
+BV.alert = (severity, title, detail, ts) =>
+  BV.save({ id: BV.uid('ALR'), type: 'alert', ts: ts || BV.now(), severity, title, detail, ackBy: null, ackAt: null });
+
+/* ---------- Authentification ---------- */
+BV.normalizeLogin = s => String(s || '').trim().toLowerCase();
+BV.checkPassword = p => (p || '').length >= 10 ? null : 'Le mot de passe doit contenir au moins 10 caractères.';
+
+BV.isInstalled = async () => !!(await BV.db.get('meta', 'install'));
+
+BV.createInstance = async ({ name, codename, login, password, demo }) => {
+  if (await BV.isInstalled()) throw new Error('Une instance existe déjà sur cet appareil.');
+  const key = await BV.crypto.newDataKey();
+  const id = BV.uid('AGT');
+  const director = { id, type: 'agent', matricule: 'BV-0001', name, codename: codename.toUpperCase(), rank: 5, clearance: 5,
+    status: 'actif', accountType: 'admin', superior: null, notes: '', createdAt: BV.now() };
+  const records = [director, { id: 'settings', type: 'settings', matrix: structuredClone(BV.DEFAULT_MATRIX),
+    autoLockMinutes: 10, lastBackupAt: null, nextMatricule: 2 }];
+  if (demo) records.push(...BV.demoData(director, records[1]));
+  records.push(BV.makeLog('système', 'Initialisation de l’instance locale', { actor: id }));
+  const rows = await Promise.all(records.map(r => BV.crypto.encryptRecord(key, r.id, r)));
+  const account = { agentId: id, login: BV.normalizeLogin(login), wrap: await BV.crypto.wrapKey(key, password, id) };
+  await BV.db.replaceAll({ records: rows, accounts: [account], meta: [{ key: 'install', createdAt: BV.now() }] });
+};
+
+/* Tentatives échouées : conservées hors chiffrement (aucune clé disponible), sans l'identifiant saisi s'il est inconnu. */
+async function recordFailure(account, reason) {
+  await BV.db.put('authlog', { id: BV.uid('AUTH'), ts: BV.now(), agentId: account ? account.agentId : null, reason });
+}
+BV.lockRemaining = async () => {
+  const t = await BV.db.get('meta', 'throttle');
+  return t && t.until ? Math.max(0, Math.ceil((t.until - Date.now()) / 1000)) : 0;
+};
+async function throttleFail() {
+  const t = (await BV.db.get('meta', 'throttle')) || { key: 'throttle', count: 0, until: 0 };
+  t.count += 1;
+  if (t.count >= 5) t.until = Date.now() + Math.min(300, 30 * (t.count - 4)) * 1000;
+  await BV.db.put('meta', t);
+}
+
+BV.login = async (login, password) => {
+  const wait = await BV.lockRemaining();
+  if (wait) throw new Error(`Accès temporairement verrouillé. Réessayez dans ${wait} s.`);
+  const account = (await BV.db.all('accounts')).find(a => a.login === BV.normalizeLogin(login));
+  const refuse = async reason => { await recordFailure(account, reason); await throttleFail(); throw new Error('Identifiant ou mot de passe incorrect.'); };
+  if (!account) return refuse('Identifiant inconnu');
+  let key;
+  try { key = await BV.crypto.unwrapKey(account.wrap, password, account.agentId); }
+  catch (e) { return refuse('Mot de passe incorrect'); }
+  BV.state.key = key;
+  await BV.reload();
+  const agent = BV.get(account.agentId);
+  if (!agent || agent.status !== 'actif') {
+    BV.state.key = null; BV.state.data = new Map();
+    await recordFailure(account, 'Compte non actif');
+    throw new Error('Ce compte n’est pas actif. Contactez un administrateur.');
+  }
+  BV.state.me = agent.id;
+  await BV.db.del('meta', 'throttle');
+  const failures = await BV.db.all('authlog');
+  if (failures.length) {
+    await BV.save(...failures.map(f => BV.makeLog('connexion', 'Échec de connexion — ' + f.reason, { id: 'LOG-' + f.id, ts: f.ts, actor: f.agentId })));
+    await BV.alert(failures.length >= 3 ? 'critique' : 'attention', 'Échecs de connexion détectés',
+      `${failures.length} tentative(s) refusée(s) avant la session de ${agent.codename}.`);
+    await BV.db.batch(failures.map(f => ({ store: 'authlog', del: f.id })));
+  }
+  await BV.log('connexion', 'Ouverture de session');
+};
+
+BV.logout = async reason => {
+  if (!BV.state.me) return;
+  try { await BV.log('connexion', reason || 'Fermeture de session'); } catch (e) { /* la session se ferme dans tous les cas */ }
+  BV.state.key = null; BV.state.me = null; BV.state.data = new Map(); BV.state.accounts = [];
+};
+
+BV.verifyOwnPassword = async password => {
+  const account = await BV.db.get('accounts', BV.state.me);
+  try { await BV.crypto.unwrapKey(account.wrap, password, account.agentId); return true; } catch (e) { return false; }
+};
+
+BV.setAccount = async (agentId, login, password) => {
+  login = BV.normalizeLogin(login);
+  if (!/^[a-z0-9._-]{3,32}$/.test(login)) throw new Error('Identifiant : 3 à 32 caractères (a-z, 0-9, point, tiret).');
+  const problem = BV.checkPassword(password); if (problem) throw new Error(problem);
+  const accounts = await BV.db.all('accounts');
+  if (accounts.some(a => a.login === login && a.agentId !== agentId)) throw new Error('Cet identifiant est déjà utilisé.');
+  await BV.db.put('accounts', { agentId, login, wrap: await BV.crypto.wrapKey(BV.state.key, password, agentId) });
+  BV.state.accounts = await BV.db.all('accounts');
+  BV.notifyTabs();
+};
+
+/* Garantit qu'au moins un administrateur actif avec accès subsiste. */
+BV.keepsAnAdmin = (changedAgent, removedAccountId) => BV.agents()
+  .map(a => (changedAgent && a.id === changedAgent.id ? changedAgent : a))
+  .some(a => a.accountType === 'admin' && a.status === 'actif' && a.id !== removedAccountId && BV.accountOf(a.id));
+
+/* ---------- Sauvegardes ---------- */
+BV.exportBackup = async passphrase => {
+  await BV.save(Object.assign({}, BV.settings(), { lastBackupAt: BV.now() }));
+  await BV.log('sauvegarde', 'Exportation d’une sauvegarde chiffrée');
+  const dump = {};
+  for (const store of ['meta', 'accounts', 'records', 'authlog']) dump[store] = await BV.db.all(store);
+  dump.meta = dump.meta.filter(m => m.key === 'install');
+  return BV.crypto.encryptBackup(passphrase, dump);
+};
+BV.importBackup = async (text, passphrase) => {
+  let file; try { file = JSON.parse(text); } catch (e) { throw new Error('Fichier illisible.'); }
+  const dump = await BV.crypto.decryptBackup(passphrase, file);
+  const valid = dump && Object.keys(BV.db.STORES).every(s => Array.isArray(dump[s]) &&
+      dump[s].every(r => r && typeof r[BV.db.STORES[s]] === 'string')) &&
+    dump.meta.some(m => m.key === 'install') && dump.accounts.length && dump.records.some(r => r.id === 'settings');
+  if (!valid) throw new Error('La sauvegarde est incomplète : importation annulée.');
+  await BV.db.replaceAll(dump);
+  BV.notifyTabs();
+};
+
+'use strict';
+/* Composants d'interface. Tout texte est inséré via textContent : aucune injection HTML possible. */
+BV.ui = (() => {
+  function h(tag, attrs, ...children) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k === 'class') el.className = v;
+      else if (k === 'value') el.value = v;
+      else if (k === 'checked') el.checked = v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of children.flat(Infinity)) {
+      if (c === null || c === undefined || c === false) continue;
+      el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return el;
+  }
+  const pad = n => String(n).padStart(2, '0');
+  const stamp = iso => {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  };
+  const tag = (text, tone) => h('span', { class: 'tag' + (tone ? ' ' + tone : '') }, text);
+  const TONES = { actif: 'ok', suspendu: 'bad', révoqué: 'bad', critique: 'bad', Critique: 'bad', attention: 'warn', Haute: 'warn', 'En cours': 'ok', Compromise: 'bad' };
+  const state = text => tag(text, TONES[text]);
+
+  const button = (label, onclick, cls) => h('button', { type: 'button', class: 'btn ' + (cls || ''), onclick: guard(onclick) }, label);
+  /* Empêche le double déclenchement et affiche toute erreur. */
+  function guard(fn) {
+    return async function (ev) {
+      const el = ev.currentTarget;
+      if (el.dataset.busy) return;
+      el.dataset.busy = '1';
+      try { await fn(ev); } catch (e) { console.error(e); toast(e.message || 'Erreur inattendue.', true); }
+      finally { delete el.dataset.busy; }
+    };
+  }
+
+  const panel = (title, body, actions) => h('section', { class: 'panel' },
+    h('header', {}, h('h2', {}, title), actions ? h('div', { class: 'actions' }, actions) : null), h('div', { class: 'body' }, body));
+  const head = (title, ref, actions) => h('div', { class: 'page-head' },
+    h('div', {}, h('div', { class: 'ref' }, ref), h('h1', {}, title)), actions ? h('div', { class: 'actions' }, actions) : null);
+  const defs = pairs => h('dl', { class: 'defs' }, pairs.map(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]));
+
+  /* Table : transformée en fiches sur écran étroit grâce à data-label. */
+  function table(columns, rows, { onRow, empty } = {}) {
+    if (!rows.length) return h('p', { class: 'empty' }, empty || 'Aucune entrée.');
+    return h('table', { class: 'grid' },
+      h('thead', {}, h('tr', {}, columns.map(c => h('th', {}, c.label)))),
+      h('tbody', {}, rows.map(row => h('tr', onRow ? {
+        class: 'link', tabindex: '0', onclick: () => onRow(row),
+        onkeydown: e => { if (e.key === 'Enter') onRow(row); }
+      } : {}, columns.map(c => h('td', { 'data-label': c.label, class: c.cls }, h('span', {}, c.get(row))))))));
+  }
+
+  /* Liste filtrable : recherche et sélecteurs, sans perte du focus. */
+  function filtered({ placeholder, filters = [], items, match, render }) {
+    const out = h('div', {});
+    const search = h('input', { type: 'search', placeholder: placeholder || 'Rechercher', 'aria-label': 'Rechercher', autocomplete: 'off' });
+    const selects = filters.map(f => h('select', { 'aria-label': f.label },
+      h('option', { value: '' }, f.label + ' : tous'), f.options.map(([v, l]) => h('option', { value: v }, l))));
+    const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    function update() {
+      const q = norm(search.value.trim());
+      const result = items.filter(it => (!q || norm(match(it)).includes(q)) &&
+        filters.every((f, i) => !selects[i].value || String(f.get(it)) === selects[i].value || (Array.isArray(f.get(it)) && f.get(it).includes(selects[i].value))));
+      out.replaceChildren(h('div', { class: 'count' }, `${result.length} / ${items.length} entrée(s)`), render(result));
+    }
+    search.addEventListener('input', update);
+    selects.forEach(s => s.addEventListener('change', update));
+    update();
+    return h('div', {}, h('div', { class: 'toolbar' }, search, selects), out);
+  }
+
+  function modal(title, content) {
+    const dlg = h('dialog', { 'aria-label': title });
+    const close = () => { dlg.close(); dlg.remove(); };
+    dlg.append(h('div', { class: 'modal' }, h('header', {}, h('h2', {}, title), button('Fermer', close, 'ghost')), content(close)));
+    dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    document.body.append(dlg);
+    dlg.showModal();
+    return close;
+  }
+
+  /* Formulaire modal. fields: {name,label,type,options,value,required,help} */
+  function form(title, fields, onSubmit, submitLabel = 'Enregistrer') {
+    modal(title, close => {
+      const controls = {};
+      const rows = fields.map(f => {
+        let el;
+        if (f.type === 'select') {
+          el = h('select', {}, f.options.map(([v, l]) => h('option', { value: v }, l)));
+          if (f.value !== undefined && f.value !== null) el.value = String(f.value);
+        } else if (f.type === 'textarea') el = h('textarea', { rows: f.rows || 4, value: f.value || '', required: f.required });
+        else if (f.type === 'checks') {
+          el = h('div', { class: 'checks' }, f.options.length ? f.options.map(([v, l]) =>
+            h('label', {}, h('input', { type: 'checkbox', value: v, checked: (f.value || []).includes(v) }), h('span', {}, l))) : h('p', { class: 'empty' }, 'Aucun choix disponible.'));
+        } else el = h('input', { type: f.type || 'text', required: f.required, autocomplete: f.type === 'password' ? 'new-password' : 'off', autocapitalize: 'off', spellcheck: 'false', accept: f.accept });
+        if (f.value && (!f.type || f.type === 'text')) el.value = f.value;
+        controls[f.name] = { el, f };
+        return h(f.type === 'checks' ? 'fieldset' : 'label', { class: 'field' },
+          h(f.type === 'checks' ? 'legend' : 'span', {}, f.label), el, f.help ? h('small', {}, f.help) : null);
+      });
+      const error = h('p', { class: 'error', role: 'alert' });
+      const submit = h('button', { type: 'submit', class: 'btn primary' }, submitLabel);
+      return h('form', { novalidate: true, onsubmit: async e => {
+        e.preventDefault();
+        if (submit.disabled) return;
+        const values = {};
+        for (const [name, { el, f }] of Object.entries(controls)) {
+          values[name] = f.type === 'checks' ? [...el.querySelectorAll('input:checked')].map(i => i.value)
+            : f.type === 'file' ? el.files[0] : f.type === 'password' ? el.value : el.value.trim();
+          if (f.required && (!values[name] || !values[name].length && f.type !== 'file')) { error.textContent = `Champ requis : ${f.label}.`; return; }
+        }
+        submit.disabled = true; error.textContent = '';
+        try { await onSubmit(values); close(); BV.render(); }
+        catch (err) { console.error(err); error.textContent = err.message || 'Erreur inattendue.'; submit.disabled = false; }
+      } }, rows, error, h('div', { class: 'form-actions' }, button('Annuler', close, 'ghost'), submit));
+    });
+  }
+
+  function confirm(title, text, onYes, label = 'Confirmer') {
+    modal(title, close => h('div', {}, h('p', {}, text), h('div', { class: 'form-actions' },
+      button('Annuler', close, 'ghost'), button(label, async () => { await onYes(); close(); BV.render(); }, 'danger'))));
+  }
+
+  function toast(message, isError) {
+    const el = h('div', { class: 'toast' + (isError ? ' bad' : ''), role: 'status' }, message);
+    (document.querySelector('dialog[open]') || document.body).append(el);
+    setTimeout(() => el.remove(), 4500);
+  }
+
+  return { h, stamp, pad, tag, state, button, guard, panel, head, defs, table, filtered, modal, form, confirm, toast };
+})();
+
+'use strict';
+/* Jeu de données de démonstration, entièrement fictif. */
+BV.demoData = (director, settings) => {
+  const ago = hours => new Date(Date.now() - hours * 3600e3).toISOString();
+  const agent = (n, name, codename, rank, clearance, superior, status = 'actif') => ({
+    id: BV.uid('AGT'), type: 'agent', matricule: 'BV-' + String(n).padStart(4, '0'), name, codename, rank, clearance,
+    status, accountType: 'agent', superior, notes: 'Dossier fictif de démonstration.', createdAt: ago(900 - n * 20) });
+  const a = agent(2, 'Hélène Varenne (fictif)', 'CORBEAU', 4, 4, director.id);
+  const b = agent(3, 'Marc Ostrel (fictif)', 'SENTINELLE', 3, 3, a.id);
+  const c = agent(4, 'Inès Caradec (fictif)', 'ARDOISE', 2, 3, b.id);
+  const d = agent(5, 'Victor Lenhart (fictif)', 'FALAISE', 1, 2, c.id);
+  const e = agent(6, 'Nadia Sorel (fictif)', 'BRUME', 1, 1, c.id, 'suspendu');
+  settings.nextMatricule = 7;
+
+  const op = (ref, codename, priority, status, level, lead, assigned, description, objectives) => ({
+    id: BV.uid('OP'), type: 'operation', ref, codename, priority, status, level, lead, assigned, description,
+    objectives: objectives.map(([text, done]) => ({ text, done })), createdBy: director.id, createdAt: ago(200),
+    history: [{ ts: ago(200), actor: director.id, text: 'Ouverture du dossier d’opération.' }] });
+  const doc = (ref, title, category, level, author, body, hours) => ({
+    id: BV.uid('DOC'), type: 'document', ref, title, category, level, author, body, createdAt: ago(hours), updatedAt: ago(hours), revision: 1 });
+  const msg = (channel, from, to, level, subject, body, hours) => ({
+    id: BV.uid('MSG'), type: 'message', channel, from, to, level, subject, body, ts: ago(hours), readBy: [from], replyTo: null, thread: BV.uid('THR') });
+
+  return [a, b, c, d, e,
+    op('OP-0001', 'MARÉE BASSE', 'Haute', 'En cours', 3, b.id, [b.id, c.id], 'Exercice fictif de réorganisation des archives du site Nord.',
+      [['Inventorier les dossiers du site Nord', true], ['Établir le registre de reclassement', false]]),
+    op('OP-0002', 'LANTERNE', 'Normale', 'Planifiée', 2, c.id, [c.id, d.id], 'Exercice fictif de formation des nouveaux agents aux procédures internes.',
+      [['Préparer le programme', false], ['Valider les participants', false]]),
+    op('OP-0003', 'HIVER SEC', 'Critique', 'Planifiée', 5, a.id, [a.id], 'Scénario fictif réservé à la direction.', [['Rédiger la note de cadrage', false]]),
+    doc('DOC-0001', 'Règlement intérieur — extrait', 'Rapport interne', 1, director.id, 'Document fictif.\n\nChaque agent verrouille sa session avant de quitter son poste. Les accès sont nominatifs et journalisés.', 600),
+    doc('DOC-0002', 'Rapport trimestriel des archives', 'Rapport interne', 2, c.id, 'Document fictif.\n\nLe reclassement du fonds ancien se poursuit selon le calendrier prévu.', 140),
+    doc('DOC-0003', 'Note de procédure — habilitations', 'Document classifié', 4, a.id, 'Document fictif.\n\nToute élévation d’habilitation est soumise à validation de la direction.', 72),
+    doc('DOC-0004', 'Dossier SABLIER', 'Dossier', 5, director.id, 'Document fictif réservé au niveau Direction.', 30),
+    msg('direction', director.id, [], 1, 'Discipline de session', 'La confidentialité n’est pas une option. Verrouillez systématiquement vos postes.', 48),
+    msg('officiel', a.id, [], 2, 'Calendrier de reclassement', 'Les registres du site Nord sont attendus à la prochaine revue interne.', 26),
+    msg('privé', a.id, [director.id], 1, 'Point sur LANTERNE', 'Le programme de formation sera soumis à votre validation.', 5),
+    { id: BV.uid('ALR'), type: 'alert', ts: ago(8), severity: 'attention', title: 'Compte suspendu', detail: 'Dossier BV-0006 en attente de réexamen (donnée fictive).', ackBy: null, ackAt: null }
+  ];
+};
+
+'use strict';
+/* Tableau de bord, dossiers des agents, opérations, communications. */
+BV.views = {};
+(() => {
+  const { h, stamp, tag, state, button, panel, head, defs, table, filtered, form, confirm } = BV.ui;
+  const go = hash => { location.hash = hash; };
+  const denied = (text = 'Accès refusé. Habilitation insuffisante.') => h('div', {}, head('Accès refusé', 'CONTRÔLE D’ACCÈS'), h('p', { class: 'empty' }, text));
+  const options = map => Object.entries(map).sort((a, b) => b[0] - a[0]);
+  const agentOptions = list => list.map(a => [a.id, `${a.codename} — ${BV.RANKS[a.rank]} (N${a.clearance})`]);
+  BV.helpers = { go, denied, options, agentOptions };
+
+  const logTable = (logs, empty) => table([
+    { label: 'Horodatage', cls: 'mono', get: l => stamp(l.ts) },
+    { label: 'Auteur', get: l => l.actor ? BV.codename(l.actor) : 'NON AUTHENTIFIÉ' },
+    { label: 'Catégorie', get: l => l.category },
+    { label: 'Événement', get: l => l.action }
+  ], logs, { empty });
+  BV.helpers.logTable = logTable;
+  const byDate = (a, b) => b.ts.localeCompare(a.ts);
+  /* Sans « logs.view », un agent ne voit que ses propres événements. */
+  const visibleLogs = () => BV.list('log').filter(l => BV.can('logs.view') || l.actor === BV.state.me).sort(byDate);
+  BV.helpers.visibleLogs = visibleLogs;
+
+  /* ---------- Tableau de bord ---------- */
+  BV.views.dashboard = () => {
+    const agents = BV.agents(), ops = BV.list('operation').filter(BV.canSeeOp);
+    const alerts = BV.can('logs.view') ? BV.list('alert').filter(a => !a.ackBy).sort(byDate) : [];
+    const unread = BV.list('message').filter(m => BV.canSeeMessage(m) && !m.readBy.includes(BV.state.me)).length;
+    const stat = (label, value, sub, hash) => h('a', { class: 'stat', href: hash }, h('span', {}, label), h('strong', {}, value), h('small', {}, sub));
+    const last = BV.settings().lastBackupAt;
+    const storage = h('dd', {}, 'Vérification…'), persist = h('dd', {}, 'Vérification…'), offline = h('dd', {}, 'Vérification…');
+    (async () => {
+      const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
+      storage.textContent = est ? `${(est.usage / 1048576).toFixed(2)} Mo utilisés (application comprise)` : 'Mesure indisponible';
+      const p = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
+      persist.textContent = p ? 'Accordée' : 'Non garantie — exportez régulièrement';
+      const reg = 'serviceWorker' in navigator && location.protocol !== 'file:' ? await navigator.serviceWorker.getRegistration() : null;
+      offline.textContent = location.protocol === 'file:' ? 'Fichier local' : reg && reg.active ? 'Cache hors ligne actif' : 'Cache hors ligne non actif';
+    })().catch(() => { storage.textContent = 'Mesure indisponible'; });
+
+    const status = h('dl', { class: 'defs' },
+      h('dt', {}, 'État général'), h('dd', {}, alerts.some(a => a.severity === 'critique') ? tag('Attention requise', 'bad') : tag('Opérationnel', 'ok')),
+      h('dt', {}, 'Chiffrement'), h('dd', {}, 'AES-256-GCM, au repos'),
+      h('dt', {}, 'Hors ligne'), offline, h('dt', {}, 'Stockage'), storage, h('dt', {}, 'Persistance'), persist,
+      h('dt', {}, 'Dernière sauvegarde'), h('dd', {}, last ? stamp(last) : tag('Aucune', 'warn')));
+
+    return h('div', {}, head('Tableau de bord', 'SYS / SYNTHÈSE'),
+      h('div', { class: 'stats' },
+        stat('Agents enregistrés', agents.length, `${agents.filter(a => a.status === 'actif').length} actif(s)`, '#/agents'),
+        stat('Opérations en cours', ops.filter(o => o.status === 'En cours').length, `${ops.length} visible(s)`, '#/operations'),
+        stat('Messages non lus', unread, 'Boîte personnelle', '#/communications'),
+        BV.can('logs.view') ? stat('Alertes ouvertes', alerts.length, `${alerts.filter(a => a.severity === 'critique').length} critique(s)`, '#/securite') : stat('Habilitation', 'N' + BV.me().clearance, BV.RANKS[BV.me().rank], '#/organisation')),
+      !last && BV.can('backup.manage') ? h('p', { class: 'notice' }, 'Aucune sauvegarde exportée. Les données n’existent que sur cet appareil. ', h('a', { href: '#/securite' }, 'Exporter une sauvegarde')) : null,
+      h('div', { class: 'cols' },
+        panel('État du système', status),
+        panel('Alertes internes', BV.can('logs.view') ? table([
+          { label: 'Niveau', get: a => state(a.severity) },
+          { label: 'Alerte', get: a => h('div', {}, a.title, h('small', {}, a.detail)) },
+          { label: 'Date', cls: 'mono', get: a => stamp(a.ts) },
+          { label: 'Action', get: a => button('Acquitter', async () => {
+            await BV.save(Object.assign({}, a, { ackBy: BV.state.me, ackAt: BV.now() }), BV.makeLog('sécurité', 'Alerte acquittée : ' + a.title)); BV.render();
+          }, 'small') }
+        ], alerts.slice(0, 6), { empty: 'Aucune alerte ouverte.' }) : h('p', { class: 'empty' }, 'Consultation non autorisée pour votre grade.'))),
+      panel('Dernières activités', table([
+        { label: 'Agent', get: l => l.actor ? BV.codename(l.actor) : '—' },
+        { label: 'Activité', get: l => l.action },
+        { label: 'Date', cls: 'mono', get: l => stamp(l.ts) }
+      ], visibleLogs().filter(l => l.category !== 'connexion').slice(0, 6), { empty: 'Aucune activité.' })),
+      panel('Journal des événements', h('div', { class: 'journal' }, visibleLogs().slice(0, 14).map(l =>
+        h('div', {}, h('time', {}, stamp(l.ts)), h('b', {}, l.category.toUpperCase()), h('span', {}, `${l.actor ? BV.codename(l.actor) : 'NON AUTH.'} — ${l.action}`))))));
+  };
+
+  /* ---------- Agents ---------- */
+  function agentForm(agent) {
+    const me = BV.me(), admin = BV.isAdmin(), self = agent && agent.id === me.id;
+    const maxRank = admin ? 5 : me.rank - 1, maxClear = admin ? 5 : me.clearance;
+    const limit = (map, max) => options(map).filter(([k]) => +k <= max);
+    const fields = [
+      { name: 'name', label: 'Identité', value: agent && agent.name, required: true },
+      { name: 'codename', label: 'Nom de code', value: agent && agent.codename, required: true },
+      { name: 'rank', label: 'Grade', type: 'select', options: limit(BV.RANKS, maxRank), value: agent ? agent.rank : 1 },
+      { name: 'clearance', label: 'Niveau d’autorisation', type: 'select', options: limit(BV.LEVELS, maxClear), value: agent ? agent.clearance : 1 },
+      { name: 'notes', label: 'Observations', type: 'textarea', value: agent && agent.notes }];
+    if (admin) fields.splice(4, 0,
+      { name: 'status', label: 'Statut du compte', type: 'select', options: [['actif', 'Actif'], ['suspendu', 'Suspendu'], ['révoqué', 'Révoqué']], value: agent ? agent.status : 'actif' },
+      { name: 'accountType', label: 'Type de compte', type: 'select', options: [['agent', 'Agent'], ['admin', 'Administrateur']], value: agent ? agent.accountType : 'agent' });
+    form(agent ? 'Modifier le dossier' : 'Nouveau dossier d’agent', fields, async v => {
+      if (agent ? !BV.canEditAgent(BV.get(agent.id)) : !BV.can('agents.manage') && !admin) throw new Error('Action non autorisée.');
+      const rank = +v.rank, clearance = +v.clearance, codename = v.codename.toUpperCase();
+      if (rank > maxRank || clearance > maxClear) throw new Error('Grade ou habilitation hors de votre délégation.');
+      if (BV.agents().some(a => a.codename === codename && (!agent || a.id !== agent.id))) throw new Error('Ce nom de code est déjà attribué.');
+      if (rank >= 4 && BV.agents().some(a => a.rank === rank && (!agent || a.id !== agent.id))) throw new Error(`Le poste « ${BV.RANKS[rank]} » est déjà occupé.`);
+      const settings = BV.settings();
+      const next = Object.assign({}, agent || { id: BV.uid('AGT'), type: 'agent', matricule: 'BV-' + String(settings.nextMatricule).padStart(4, '0'),
+        status: 'actif', accountType: 'agent', superior: null, createdAt: BV.now() }, { name: v.name, codename, rank, clearance, notes: v.notes });
+      if (admin) Object.assign(next, { status: v.status, accountType: v.accountType });
+      if (self && next.status !== 'actif') throw new Error('Vous ne pouvez pas désactiver votre propre compte.');
+      if (agent && !BV.keepsAnAdmin(next)) throw new Error('Au moins un administrateur actif doit être conservé.');
+      /* Un rattachement devenu incohérent après un changement de grade est retiré. */
+      const updates = [next];
+      if (next.superior && BV.get(next.superior).rank <= rank) next.superior = null;
+      BV.agents().filter(a => a.superior === next.id && a.rank >= rank).forEach(a => updates.push(Object.assign({}, a, { superior: null })));
+      if (!agent) updates.push(Object.assign({}, settings, { nextMatricule: settings.nextMatricule + 1 }));
+      const changes = agent ? ['rank', 'clearance', 'status', 'accountType'].filter(k => agent[k] !== next[k]) : [];
+      updates.push(BV.makeLog('agent', `${agent ? 'Dossier modifié' : 'Dossier créé'} : ${codename}` +
+        (changes.length ? ' (' + changes.map(k => `${{ rank: 'grade', clearance: 'habilitation', status: 'statut', accountType: 'type' }[k]} : ${agent[k]} > ${next[k]}`).join(', ') + ')' : ''), { target: next.id }));
+      await BV.save(...updates);
+      if (!agent) go('#/agents/' + next.id);
+    });
+  }
+
+  BV.views.agents = id => {
+    if (id) return agentFile(id);
+    const agents = BV.agents();
+    return h('div', {}, head('Dossiers des agents', 'REG / PERSONNEL', BV.can('agents.manage') && (BV.isAdmin() || BV.me().rank > 1) ? button('Nouveau dossier', () => agentForm(null), 'primary') : null),
+      filtered({ placeholder: 'Nom de code, identité, matricule', items: agents,
+        filters: [{ label: 'Grade', options: options(BV.RANKS), get: a => a.rank }, { label: 'Statut', options: [['actif', 'Actif'], ['suspendu', 'Suspendu'], ['révoqué', 'Révoqué']], get: a => a.status }],
+        match: a => `${a.codename} ${a.name} ${a.matricule}`,
+        render: list => table([
+          { label: 'Matricule', cls: 'mono', get: a => a.matricule }, { label: 'Nom de code', cls: 'strong', get: a => a.codename },
+          { label: 'Identité', get: a => identity(a) }, { label: 'Grade', get: a => BV.RANKS[a.rank] },
+          { label: 'Autorisation', get: a => 'N' + a.clearance }, { label: 'Statut', get: a => state(a.status) }
+        ], list, { onRow: a => go('#/agents/' + a.id) }) }));
+  };
+  /* L'identité réelle est masquée aux agents de grade égal ou inférieur sans délégation. */
+  const canSeeIdentity = a => a.id === BV.state.me || BV.isAdmin() || BV.me().rank > a.rank;
+  const identity = a => canSeeIdentity(a) ? a.name : h('span', { class: 'redacted' }, 'MASQUÉ');
+
+  function agentFile(id) {
+    const a = BV.get(id);
+    if (!a || a.type !== 'agent') return denied('Dossier introuvable.');
+    const account = BV.accountOf(id);
+    const seeHistory = canSeeIdentity(a) || BV.can('logs.view');
+    const history = BV.list('log').filter(l => l.actor === id || l.target === id).sort(byDate).slice(0, 50);
+    const ops = BV.list('operation').filter(o => o.assigned.includes(id) && BV.canSeeOp(o));
+    return h('div', {}, head(a.codename, a.matricule + ' / DOSSIER PERSONNEL', [button('Retour au registre', () => go('#/agents'), 'ghost'), BV.canEditAgent(a) ? button('Modifier', () => agentForm(a), 'primary') : null]),
+      h('div', { class: 'cols' },
+        panel('Identité', defs([['Identité', identity(a)], ['Nom de code', a.codename], ['Identifiant', a.matricule], ['Référence interne', h('code', {}, a.id)], ['Ouverture', stamp(a.createdAt)]])),
+        panel('Habilitation et compte', defs([['Grade', BV.RANKS[a.rank]], ['Autorisation', BV.LEVELS[a.clearance]], ['Statut du compte', state(a.status)],
+          ['Type de compte', a.accountType === 'admin' ? 'Administrateur' : 'Agent'], ['Accès au système', account ? 'Configuré' : 'Aucun'],
+          ['Supérieur', a.superior ? BV.codename(a.superior) : '—']]))),
+      canSeeIdentity(a) && a.notes ? panel('Observations', h('p', { class: 'prose' }, a.notes)) : null,
+      panel('Opérations attribuées', table([{ label: 'Référence', cls: 'mono', get: o => o.ref }, { label: 'Opération', get: o => o.codename }, { label: 'Statut', get: o => state(o.status) }],
+        ops, { onRow: o => go('#/operations/' + o.id), empty: 'Aucune opération visible.' })),
+      panel('Historique d’activité', seeHistory ? logTable(history, 'Aucune activité enregistrée.') : h('p', { class: 'empty' }, 'Historique réservé.')));
+  }
+
+  /* ---------- Opérations ---------- */
+  const PRIORITIES = ['Faible', 'Normale', 'Haute', 'Critique'];
+  const STATUSES = ['Planifiée', 'En cours', 'Suspendue', 'Terminée', 'Annulée', 'Compromise'];
+  const same = v => [v, v];
+
+  function opForm(op) {
+    const me = BV.me();
+    const candidates = BV.agents().filter(a => a.status === 'actif' || (op && op.assigned.includes(a.id)));
+    form(op ? 'Modifier l’opération' : 'Nouvelle opération', [
+      { name: 'codename', label: 'Nom d’opération', value: op && op.codename, required: true },
+      { name: 'description', label: 'Description', type: 'textarea', value: op && op.description, required: true },
+      { name: 'objectives', label: 'Objectifs (un par ligne)', type: 'textarea', value: op ? op.objectives.map(o => o.text).join('\n') : '', required: true },
+      { name: 'priority', label: 'Priorité', type: 'select', options: PRIORITIES.map(same), value: op ? op.priority : 'Normale' },
+      { name: 'status', label: 'Statut', type: 'select', options: STATUSES.map(same), value: op ? op.status : 'Planifiée' },
+      { name: 'level', label: 'Classification', type: 'select', options: options(BV.LEVELS).filter(([k]) => +k <= me.clearance).reverse(), value: op ? op.level : 1 },
+      { name: 'lead', label: 'Responsable', type: 'select', options: agentOptions(candidates), value: op ? op.lead : me.id },
+      { name: 'assigned', label: 'Agents attribués', type: 'checks', options: agentOptions(candidates), value: op ? op.assigned : [] }
+    ], async v => {
+      if (op ? !BV.canEditOp(BV.get(op.id)) : !BV.can('ops.create')) throw new Error('Action non autorisée.');
+      const level = +v.level; if (!BV.cleared(level)) throw new Error('Classification supérieure à votre habilitation.');
+      const assigned = [...new Set([...v.assigned, v.lead])];
+      const short = assigned.map(BV.get).filter(a => a.clearance < level);
+      if (short.length) throw new Error('Habilitation insuffisante : ' + short.map(a => a.codename).join(', '));
+      const objectives = v.objectives.split('\n').map(s => s.trim()).filter(Boolean)
+        .map(text => ({ text, done: !!(op && op.objectives.find(o => o.text === text && o.done)) }));
+      let ref = op && op.ref;
+      if (!ref) ref = 'OP-' + String(Math.max(0, ...BV.list('operation').map(o => +o.ref.slice(3))) + 1).padStart(4, '0');
+      const entry = !op ? 'Ouverture du dossier d’opération.' : [
+        op.status !== v.status ? `Statut : ${op.status} > ${v.status}.` : '', op.priority !== v.priority ? `Priorité : ${op.priority} > ${v.priority}.` : '',
+        op.assigned.slice().sort().join() !== assigned.slice().sort().join() ? 'Attribution modifiée : ' + assigned.map(BV.codename).join(', ') + '.' : ''
+      ].filter(Boolean).join(' ') || 'Dossier mis à jour.';
+      const next = Object.assign({}, op || { id: BV.uid('OP'), type: 'operation', ref, createdBy: me.id, createdAt: BV.now(), history: [] },
+        { codename: v.codename.toUpperCase(), description: v.description, objectives, priority: v.priority, status: v.status, level, lead: v.lead, assigned });
+      next.history = [...next.history, { ts: BV.now(), actor: me.id, text: entry }];
+      await BV.save(next, BV.makeLog('opération', `${op ? 'Mise à jour' : 'Création'} de ${ref}`, { target: next.id }));
+      if (!op) go('#/operations/' + next.id);
+    });
+  }
+
+  BV.views.operations = id => {
+    if (id) return opFile(id);
+    const ops = BV.list('operation').filter(BV.canSeeOp).sort((a, b) => b.ref.localeCompare(a.ref));
+    return h('div', {}, head('Opérations', 'REG / OPÉRATIONS', BV.can('ops.create') ? button('Nouvelle opération', () => opForm(null), 'primary') : null),
+      filtered({ placeholder: 'Référence, nom, description', items: ops,
+        filters: [{ label: 'Statut', options: STATUSES.map(same), get: o => o.status }, { label: 'Priorité', options: PRIORITIES.map(same), get: o => o.priority }, { label: 'Agent', options: BV.agents().map(a => [a.id, a.codename]), get: o => o.assigned }],
+        match: o => `${o.ref} ${o.codename} ${o.description}`,
+        render: list => table([
+          { label: 'Référence', cls: 'mono', get: o => o.ref }, { label: 'Opération', cls: 'strong', get: o => o.codename },
+          { label: 'Priorité', get: o => state(o.priority) }, { label: 'Statut', get: o => state(o.status) },
+          { label: 'Classe', get: o => 'N' + o.level }, { label: 'Responsable', get: o => BV.codename(o.lead) }
+        ], list, { onRow: o => go('#/operations/' + o.id), empty: 'Aucune opération accessible.' }) }));
+  };
+
+  function opFile(id) {
+    const op = BV.get(id);
+    if (!op || op.type !== 'operation' || !BV.canSeeOp(op)) return denied('Opération introuvable ou accès non autorisé.');
+    const edit = BV.canEditOp(op), member = op.assigned.includes(BV.state.me);
+    const objectives = h('div', { class: 'checks' }, op.objectives.map((o, i) => h('label', {},
+      h('input', { type: 'checkbox', checked: o.done, disabled: !(edit || member), onchange: async () => {
+        const current = BV.get(id);
+        const list = current.objectives.map((x, j) => j === i ? { text: x.text, done: !x.done } : x);
+        await BV.save(Object.assign({}, current, { objectives: list, history: [...current.history, { ts: BV.now(), actor: BV.state.me, text: `Objectif ${list[i].done ? 'validé' : 'rouvert'} : ${o.text}` }] }),
+          BV.makeLog('opération', `Objectif actualisé sur ${op.ref}`, { target: id }));
+        BV.render();
+      } }), h('span', {}, o.text))));
+    return h('div', {}, head(op.codename, `${op.ref} / ${BV.LEVELS[op.level]}`, [
+      button('Retour', () => go('#/operations'), 'ghost'),
+      edit || member ? button('Ajouter une note', () => form('Note d’opération', [{ name: 'text', label: 'Note', type: 'textarea', required: true }], async v => {
+        const current = BV.get(id);
+        await BV.save(Object.assign({}, current, { history: [...current.history, { ts: BV.now(), actor: BV.state.me, text: v.text }] }), BV.makeLog('opération', 'Note ajoutée sur ' + op.ref, { target: id }));
+      })) : null,
+      edit ? button('Modifier', () => opForm(op), 'primary') : null,
+      BV.can('ops.manage') ? button('Supprimer', () => confirm('Supprimer l’opération', `${op.ref} et son historique seront définitivement effacés.`, async () => {
+        await BV.remove(id); await BV.log('opération', 'Suppression de ' + op.ref); go('#/operations');
+      }, 'Supprimer'), 'danger') : null]),
+      h('div', { class: 'cols' },
+        panel('Fiche', defs([['Priorité', state(op.priority)], ['Statut', state(op.status)], ['Responsable', BV.codename(op.lead)], ['Ouverte par', BV.codename(op.createdBy)], ['Ouverture', stamp(op.createdAt)]])),
+        panel('Agents attribués', h('ul', { class: 'plain' }, op.assigned.map(a => h('li', {}, h('a', { href: '#/agents/' + a }, BV.codename(a)), ' — ', BV.RANKS[(BV.get(a) || {}).rank] || '—'))))),
+      panel('Description', h('p', { class: 'prose' }, op.description)),
+      panel(`Objectifs (${op.objectives.filter(o => o.done).length}/${op.objectives.length})`, objectives),
+      panel('Historique', table([{ label: 'Horodatage', cls: 'mono', get: e => stamp(e.ts) }, { label: 'Auteur', get: e => BV.codename(e.actor) }, { label: 'Entrée', cls: 'prose', get: e => e.text }], op.history.slice().reverse())));
+  }
+
+  /* ---------- Communications ---------- */
+  const TABS = [['recus', 'Réception'], ['envoyes', 'Envoyés'], ['officiel', 'Officielles'], ['direction', 'Direction'], ['historique', 'Historique']];
+  const CHANNELS = { privé: 'Privé', officiel: 'Officiel', direction: 'Message du directeur' };
+  const recipients = m => m.channel === 'privé' ? m.to.map(BV.codename).join(', ') : `Diffusion N${m.level} et supérieurs`;
+
+  function compose(reply) {
+    const me = BV.me();
+    const channels = [['privé', 'Message privé']];
+    if (BV.can('comms.official')) channels.push(['officiel', 'Communication officielle']);
+    if (me.rank === 5) channels.push(['direction', 'Message du directeur']);
+    const others = BV.agents().filter(a => a.id !== me.id && a.status === 'actif');
+    const fields = [
+      { name: 'subject', label: 'Objet', required: true, value: reply ? (reply.subject.startsWith('Re : ') ? reply.subject : 'Re : ' + reply.subject) : '' },
+      { name: 'body', label: 'Message', type: 'textarea', rows: 7, required: true },
+      { name: 'to', label: 'Destinataires (message privé)', type: 'checks', options: agentOptions(others),
+        value: reply ? [...new Set([reply.from, ...reply.to])].filter(x => x !== me.id) : [] }];
+    if (!reply) fields.unshift({ name: 'channel', label: 'Canal', type: 'select', options: channels, value: 'privé' });
+    if (!reply && channels.length > 1) fields.push({ name: 'level', label: 'Niveau minimal (diffusions)', type: 'select', options: options(BV.LEVELS).filter(([k]) => +k <= me.clearance).reverse(), value: 1 });
+    form(reply ? 'Répondre' : 'Nouveau message', fields, async v => {
+      const channel = reply ? 'privé' : v.channel;
+      if (!channels.some(c => c[0] === channel)) throw new Error('Canal non autorisé.');
+      if (channel === 'privé' && !v.to.length) throw new Error('Sélectionnez au moins un destinataire.');
+      const m = { id: BV.uid('MSG'), type: 'message', channel, from: me.id, to: channel === 'privé' ? v.to : [], level: channel === 'privé' ? 1 : +(v.level || 1),
+        subject: v.subject, body: v.body, ts: BV.now(), readBy: [me.id], replyTo: reply ? reply.id : null, thread: reply ? reply.thread : BV.uid('THR') };
+      /* Le journal ne contient ni l'objet ni le contenu des messages. */
+      await BV.save(m, BV.makeLog('communication', 'Émission d’un message (' + CHANNELS[channel].toLowerCase() + ')'));
+      BV.ui.toast('Message enregistré.');
+    }, 'Transmettre');
+  }
+
+  const messageTable = list => table([
+    { label: 'État', get: m => m.readBy.includes(BV.state.me) ? 'Lu' : tag('Non lu', 'warn') },
+    { label: 'Objet', cls: 'strong', get: m => m.subject }, { label: 'Émetteur', get: m => BV.codename(m.from) },
+    { label: 'Destinataires', get: recipients }, { label: 'Date', cls: 'mono', get: m => stamp(m.ts) }
+  ], list, { onRow: m => go('#/communications/' + m.id), empty: 'Aucune communication.' });
+
+  BV.views.communications = param => {
+    if (param && !TABS.some(t => t[0] === param)) return messageFile(param);
+    const tab = param || 'recus', me = BV.state.me;
+    const all = BV.list('message').filter(BV.canSeeMessage).sort(byDate);
+    const items = all.filter(m => ({ recus: m.channel === 'privé' && m.to.includes(me), envoyes: m.from === me,
+      officiel: m.channel === 'officiel', direction: m.channel === 'direction', historique: true })[tab]);
+    return h('div', {}, head('Communications', 'COM / MESSAGERIE INTERNE', button('Nouveau message', () => compose(null), 'primary')),
+      h('p', { class: 'notice quiet' }, 'Messagerie simulée : les messages circulent uniquement entre les comptes de cet appareil.'),
+      h('nav', { class: 'tabs' }, TABS.map(([k, l]) => h('a', { href: '#/communications/' + k, class: k === tab ? 'on' : '' }, l))),
+      filtered({ placeholder: 'Objet, contenu, émetteur', items, match: m => `${m.subject} ${m.body} ${BV.codename(m.from)}`, render: messageTable }));
+  };
+
+  function messageFile(id) {
+    const m = BV.get(id);
+    if (!m || m.type !== 'message' || !BV.canSeeMessage(m)) return denied('Message introuvable ou accès non autorisé.');
+    if (!m.readBy.includes(BV.state.me)) BV.save(Object.assign({}, m, { readBy: [...m.readBy, BV.state.me] })).then(() => BV.updateBadges());
+    const thread = BV.list('message').filter(x => x.thread === m.thread && BV.canSeeMessage(x)).sort((a, b) => a.ts.localeCompare(b.ts));
+    return h('div', {}, head(m.subject, `${m.id} / ${CHANNELS[m.channel].toUpperCase()}`, [
+      button('Retour', () => go('#/communications'), 'ghost'),
+      m.channel === 'privé' || m.from !== BV.state.me ? button('Répondre en privé', () => compose(m), 'primary') : null]),
+      thread.map(x => panel(`${BV.codename(x.from)} — ${stamp(x.ts)}`, [h('div', { class: 'count' }, 'À : ' + recipients(x)), h('p', { class: 'prose' }, x.body)])));
+  }
+})();
+
+'use strict';
+/* Archives confidentielles. */
+(() => {
+  const { h, stamp, state, button, panel, head, defs, table, filtered, form, confirm } = BV.ui;
+  const { go, denied, options } = BV.helpers;
+  const CATEGORIES = ['Rapport interne', 'Document classifié', 'Dossier'];
+  const canEdit = d => BV.cleared(d.level) && (BV.can('docs.manage') || (d.author === BV.state.me && BV.can('docs.create')));
+
+  function docForm(doc) {
+    form(doc ? 'Réviser le document' : 'Nouveau document', [
+      { name: 'title', label: 'Titre', value: doc && doc.title, required: true },
+      { name: 'category', label: 'Catégorie', type: 'select', options: CATEGORIES.map(c => [c, c]), value: doc ? doc.category : CATEGORIES[0] },
+      { name: 'level', label: 'Niveau d’accès', type: 'select', options: options(BV.LEVELS).filter(([k]) => BV.cleared(+k)).reverse(), value: doc ? doc.level : 1 },
+      { name: 'body', label: 'Contenu', type: 'textarea', rows: 10, value: doc && doc.body, required: true }
+    ], async v => {
+      if (doc ? !canEdit(BV.get(doc.id)) : !BV.can('docs.create')) throw new Error('Action non autorisée.');
+      if (!BV.cleared(+v.level)) throw new Error('Niveau supérieur à votre habilitation.');
+      const ref = doc ? doc.ref : 'DOC-' + String(Math.max(0, ...BV.list('document').map(d => +d.ref.slice(4))) + 1).padStart(4, '0');
+      const next = Object.assign({}, doc || { id: BV.uid('DOC'), type: 'document', ref, author: BV.state.me, createdAt: BV.now(), revision: 0 },
+        { title: v.title, category: v.category, level: +v.level, body: v.body, updatedAt: BV.now() });
+      next.revision += 1;
+      await BV.save(next, BV.makeLog('archive', `${doc ? 'Révision' : 'Versement'} de ${ref}`, { target: next.id }));
+      if (!doc) go('#/archives/' + next.id);
+    });
+  }
+
+  /* Un refus d'accès est journalisé et signalé, une fois par session et par document. */
+  const reported = new Set();
+  async function refuse(doc) {
+    const key = BV.state.me + doc.id;
+    if (reported.has(key)) return;
+    reported.add(key);
+    await BV.log('sécurité', `Accès refusé à ${doc.ref} (N${doc.level})`, { target: doc.id });
+    await BV.alert('attention', 'Tentative d’accès non autorisé', `${BV.codename(BV.state.me)} — ${doc.ref}`);
+  }
+  const consulted = new Set();
+
+  BV.views.archives = id => {
+    if (id) return docFile(id);
+    const docs = BV.list('document').sort((a, b) => b.ref.localeCompare(a.ref));
+    const hidden = () => h('span', { class: 'redacted' }, 'ACCÈS RESTREINT');
+    return h('div', {}, head('Archives confidentielles', 'ARC / FONDS DOCUMENTAIRE', BV.can('docs.create') ? button('Nouveau document', () => docForm(null), 'primary') : null),
+      filtered({ placeholder: 'Référence, titre, contenu', items: docs,
+        filters: [{ label: 'Catégorie', options: CATEGORIES.map(c => [c, c]), get: d => d.category }, { label: 'Niveau', options: options(BV.LEVELS), get: d => d.level },
+          { label: 'Accès', options: [['oui', 'Autorisé'], ['non', 'Restreint']], get: d => BV.cleared(d.level) ? 'oui' : 'non' }],
+        /* La recherche n'explore jamais le contenu d'un document non autorisé. */
+        match: d => BV.cleared(d.level) ? `${d.ref} ${d.title} ${d.body}` : d.ref,
+        render: list => table([
+          { label: 'Référence', cls: 'mono', get: d => d.ref }, { label: 'Titre', cls: 'strong', get: d => BV.cleared(d.level) ? d.title : hidden() },
+          { label: 'Catégorie', get: d => d.category }, { label: 'Niveau', get: d => state(BV.LEVELS[d.level]) },
+          { label: 'Mise à jour', cls: 'mono', get: d => stamp(d.updatedAt) }
+        ], list, { onRow: d => go('#/archives/' + d.id), empty: 'Aucun document.' }) }));
+  };
+
+  function docFile(id) {
+    const d = BV.get(id);
+    if (!d || d.type !== 'document') return denied('Document introuvable.');
+    if (!BV.cleared(d.level)) { refuse(d); return denied(`${d.ref} requiert une habilitation N${d.level}. La tentative est journalisée.`); }
+    if (!consulted.has(BV.state.me + id)) { consulted.add(BV.state.me + id); BV.log('archive', 'Consultation de ' + d.ref, { target: id }); }
+    return h('div', {}, head(d.title, `${d.ref} / ${BV.LEVELS[d.level].toUpperCase()}`, [
+      button('Retour', () => go('#/archives'), 'ghost'),
+      canEdit(d) ? button('Réviser', () => docForm(d), 'primary') : null,
+      BV.can('docs.manage') ? button('Supprimer', () => confirm('Supprimer le document', `${d.ref} sera définitivement effacé.`, async () => {
+        await BV.remove(id); await BV.log('archive', 'Suppression de ' + d.ref); go('#/archives');
+      }, 'Supprimer'), 'danger') : null]),
+      panel('Notice', defs([['Catégorie', d.category], ['Rédacteur', BV.codename(d.author)], ['Versement', stamp(d.createdAt)], ['Dernière mise à jour', stamp(d.updatedAt)], ['Révision', String(d.revision)]])),
+      panel('Contenu', h('div', { class: 'document' }, h('div', { class: 'classif' }, BV.LEVELS[d.level]), h('p', { class: 'prose' }, d.body))));
+  }
+})();
+
+'use strict';
+/* Organisation et sécurité. */
+(() => {
+  const { h, stamp, tag, state, button, panel, head, table, filtered, form, confirm, toast, modal } = BV.ui;
+  const { go, denied, agentOptions, logTable, visibleLogs } = BV.helpers;
+
+  /* ---------- Organisation ---------- */
+  function superiorForm(a) {
+    const candidates = BV.agents().filter(x => x.rank > a.rank);
+    form('Rattachement — ' + a.codename, [{ name: 'superior', label: 'Supérieur direct', type: 'select', options: [['', 'Aucun'], ...agentOptions(candidates)], value: a.superior || '' }], async v => {
+      if (!BV.can('org.manage') || (!BV.isAdmin() && a.rank >= BV.me().rank)) throw new Error('Action non autorisée.');
+      await BV.save(Object.assign({}, BV.get(a.id), { superior: v.superior || null }),
+        BV.makeLog('organisation', `Rattachement de ${a.codename} : ${v.superior ? BV.codename(v.superior) : 'aucun'}`, { target: a.id }));
+    });
+  }
+
+  BV.views.organisation = () => {
+    const agents = BV.agents();
+    const manage = a => BV.can('org.manage') && a.rank < 5 && (BV.isAdmin() || a.rank < BV.me().rank);
+    const node = a => h('li', {}, h('div', { class: 'node r' + a.rank },
+      h('a', { href: '#/agents/' + a.id }, h('small', {}, BV.RANKS[a.rank]), h('strong', {}, a.codename), h('span', {}, `${a.matricule} · N${a.clearance}`)),
+      a.status !== 'actif' ? state(a.status) : null, manage(a) ? button('Rattacher', () => superiorForm(a), 'small ghost') : null),
+      (() => { const kids = agents.filter(x => x.superior === a.id); return kids.length ? h('ul', {}, kids.map(node)) : null; })());
+    const roots = agents.filter(a => !a.superior);
+    const top = roots.filter(a => a.rank === 5), loose = roots.filter(a => a.rank !== 5);
+
+    const editable = BV.can('permissions.manage');
+    const matrix = BV.settings().matrix;
+    const matrixTable = h('div', { class: 'scroll' }, h('table', { class: 'matrix' },
+      h('thead', {}, h('tr', {}, h('th', {}, 'Permission'), [5, 4, 3, 2, 1].map(r => h('th', {}, BV.RANKS[r])))),
+      h('tbody', {}, Object.entries(BV.PERMS).map(([perm, label]) => h('tr', {}, h('th', { scope: 'row' }, label), [5, 4, 3, 2, 1].map(rank =>
+        h('td', {}, h('label', {}, h('input', { type: 'checkbox', 'aria-label': `${label} — ${BV.RANKS[rank]}`, checked: (matrix[rank] || []).includes(perm), disabled: !editable, onchange: async e => {
+          if (!BV.can('permissions.manage')) return;
+          const on = e.target.checked, settings = BV.settings();
+          const list = (settings.matrix[rank] || []).filter(p => p !== perm); if (on) list.push(perm);
+          await BV.save(Object.assign({}, settings, { matrix: Object.assign({}, settings.matrix, { [rank]: list }) }),
+            BV.makeLog('permissions', `${on ? 'Octroi' : 'Retrait'} « ${label} » — ${BV.RANKS[rank]}`));
+          toast('Permission enregistrée.');
+        } })))))))));
+
+    return h('div', {}, head('Organisation', 'ORG / HIÉRARCHIE'),
+      panel('Chaîne hiérarchique', [top.length ? h('ul', { class: 'tree' }, top.map(node)) : h('p', { class: 'empty' }, 'Aucun directeur désigné.'),
+        loose.length ? [h('h3', {}, 'Sans rattachement'), h('ul', { class: 'tree' }, loose.map(node))] : null]),
+      panel('Effectif par grade', table([{ label: 'Grade', get: r => BV.RANKS[r] }, { label: 'Effectif', get: r => agents.filter(a => a.rank === r).length }, { label: 'Titulaires', get: r => agents.filter(a => a.rank === r).map(a => a.codename).join(', ') || '—' }], [5, 4, 3, 2, 1])),
+      panel('Matrice des permissions', [h('p', { class: 'count' }, editable ? 'Les modifications sont appliquées et journalisées immédiatement. Les comptes administrateurs disposent de toutes les permissions ; l’habilitation N1–N5 reste applicable.' : 'Consultation seule. Modification réservée aux administrateurs.'), matrixTable]));
+  };
+
+  /* ---------- Sécurité ---------- */
+  function accountForm(a) {
+    const account = BV.accountOf(a.id);
+    form((account ? 'Réinitialiser l’accès — ' : 'Créer un accès — ') + a.codename, [
+      { name: 'login', label: 'Identifiant', value: account ? account.login : a.codename.toLowerCase().normalize('NFD').replace(/[^a-z0-9._-]/g, ''), required: true },
+      { name: 'password', label: 'Nouveau mot de passe', type: 'password', required: true, help: '10 caractères minimum.' },
+      { name: 'again', label: 'Confirmation', type: 'password', required: true }
+    ], async v => {
+      if (!BV.can('accounts.manage')) throw new Error('Action non autorisée.');
+      if (v.password !== v.again) throw new Error('Les mots de passe ne correspondent pas.');
+      await BV.setAccount(a.id, v.login, v.password);
+      await BV.log('compte', `${account ? 'Réinitialisation' : 'Création'} de l’accès de ${a.codename}`, { target: a.id });
+      toast('Accès enregistré.');
+    });
+  }
+
+  function passwordForm() {
+    form('Modifier mon mot de passe', [
+      { name: 'current', label: 'Mot de passe actuel', type: 'password', required: true },
+      { name: 'password', label: 'Nouveau mot de passe', type: 'password', required: true, help: '10 caractères minimum.' },
+      { name: 'again', label: 'Confirmation', type: 'password', required: true }
+    ], async v => {
+      if (!(await BV.verifyOwnPassword(v.current))) throw new Error('Mot de passe actuel incorrect.');
+      if (v.password !== v.again) throw new Error('Les mots de passe ne correspondent pas.');
+      await BV.setAccount(BV.state.me, BV.accountOf(BV.state.me).login, v.password);
+      await BV.log('compte', 'Mot de passe modifié', { target: BV.state.me });
+      toast('Mot de passe modifié.');
+    });
+  }
+
+  /* Le fichier est proposé par un bouton distinct : iOS exige un geste direct pour partager ou enregistrer. */
+  function offerFile(name, content) {
+    const file = new File([content], name, { type: 'application/json' });
+    modal('Sauvegarde prête', () => {
+      const url = URL.createObjectURL(file);
+      return h('div', {}, h('p', {}, `${name} — ${(file.size / 1024).toFixed(1)} Ko, chiffré.`),
+        h('div', { class: 'form-actions' },
+          navigator.canShare && navigator.canShare({ files: [file] }) ? button('Partager ou enregistrer', async () => {
+            try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') throw e; }
+          }) : null,
+          h('a', { class: 'btn primary', href: url, download: name }, 'Télécharger')),
+        h('p', { class: 'count' }, 'Le partage utilise la fonction de votre appareil : choisissez un emplacement local si les données ne doivent pas quitter celui-ci. Vérifiez ensuite que le fichier existe.'));
+    });
+  }
+
+  function exportForm() {
+    form('Exporter une sauvegarde chiffrée', [
+      { name: 'pass', label: 'Phrase secrète de la sauvegarde', type: 'password', required: true, help: '10 caractères minimum. Elle est irrécupérable en cas d’oubli.' },
+      { name: 'again', label: 'Confirmation', type: 'password', required: true }
+    ], async v => {
+      if (!BV.can('backup.manage')) throw new Error('Action non autorisée.');
+      if (v.pass.length < 10) throw new Error('La phrase secrète doit contenir au moins 10 caractères.');
+      if (v.pass !== v.again) throw new Error('Les phrases ne correspondent pas.');
+      const data = await BV.exportBackup(v.pass);
+      const d = new Date(), p = BV.ui.pad;
+      setTimeout(() => offerFile(`blackveil-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.bvbackup.json`, JSON.stringify(data)), 0);
+    }, 'Chiffrer et exporter');
+  }
+
+  BV.importForm = () => form('Importer une sauvegarde', [
+    { name: 'file', label: 'Fichier de sauvegarde', type: 'file', accept: '.json,application/json', required: true },
+    { name: 'pass', label: 'Phrase secrète de la sauvegarde', type: 'password', required: true },
+    { name: 'confirm', label: 'Confirmation', type: 'checks', options: [['oui', 'Remplacer intégralement les données de cet appareil']] }
+  ], async v => {
+    if (BV.state.me && !BV.can('backup.manage')) throw new Error('Action non autorisée.');
+    if (!v.file) throw new Error('Sélectionnez un fichier.');
+    if (v.file.size > 50 * 1048576) throw new Error('Fichier trop volumineux.');
+    if (!v.confirm.includes('oui')) throw new Error('Cochez la case de confirmation.');
+    await BV.importBackup(await v.file.text(), v.pass);
+    BV.state.key = null; BV.state.me = null; BV.state.data = new Map();
+    location.hash = '';
+    toast('Sauvegarde restaurée. Connectez-vous avec un compte qu’elle contient.');
+  }, 'Importer');
+
+  function wipeForm() {
+    form('Effacer toutes les données', [
+      { name: 'password', label: 'Votre mot de passe', type: 'password', required: true },
+      { name: 'word', label: 'Saisissez EFFACER', required: true }
+    ], async v => {
+      if (!BV.isAdmin()) throw new Error('Action non autorisée.');
+      if (v.word !== 'EFFACER') throw new Error('Mot de confirmation incorrect.');
+      if (!(await BV.verifyOwnPassword(v.password))) throw new Error('Mot de passe incorrect.');
+      await BV.db.replaceAll({});
+      BV.state.key = null; BV.state.me = null; BV.state.data = new Map();
+      BV.notifyTabs(); location.hash = '';
+    }, 'Effacer définitivement');
+  }
+
+  BV.views.securite = () => {
+    const logs = visibleLogs();
+    const categories = [...new Set(logs.map(l => l.category))].sort();
+    const account = BV.accountOf(BV.state.me);
+    const lock = h('select', { 'aria-label': 'Verrouillage automatique', onchange: async e => {
+      if (!BV.isAdmin()) return;
+      await BV.save(Object.assign({}, BV.settings(), { autoLockMinutes: +e.target.value }), BV.makeLog('sécurité', `Verrouillage automatique : ${e.target.value} min`));
+      toast('Réglage enregistré.');
+    } }, [1, 5, 10, 15, 30].map(n => h('option', { value: n }, n + ' minute(s)')));
+    lock.value = String(BV.settings().autoLockMinutes);
+
+    return h('div', {}, head('Sécurité', 'SEC / CONTRÔLE D’ACCÈS'),
+      h('div', { class: 'cols' },
+        panel('Ma session', [h('p', {}, `Identifiant : ${account ? account.login : '—'} — ${BV.isAdmin() ? 'Administrateur' : 'Agent'}`),
+          h('div', { class: 'row' }, button('Modifier mon mot de passe', passwordForm), button('Verrouiller la session', () => BV.endSession('Verrouillage manuel'))),
+          BV.isAdmin() ? h('label', { class: 'field' }, h('span', {}, 'Verrouillage après inactivité'), lock) : null]),
+        BV.can('backup.manage') ? panel('Sauvegardes locales', [
+          h('p', {}, 'Dernière exportation : ' + (BV.settings().lastBackupAt ? stamp(BV.settings().lastBackupAt) : 'jamais')),
+          h('div', { class: 'row' }, button('Exporter', exportForm, 'primary'), button('Importer', BV.importForm), button('Effacer les données', wipeForm, 'danger'))])
+        : panel('Sauvegardes locales', h('p', { class: 'empty' }, 'Réservé aux administrateurs.'))),
+      BV.can('accounts.manage') ? panel('Comptes et autorisations', table([
+        { label: 'Nom de code', cls: 'strong', get: a => h('a', { href: '#/agents/' + a.id }, a.codename) },
+        { label: 'Identifiant', cls: 'mono', get: a => (BV.accountOf(a.id) || {}).login || '—' },
+        { label: 'Type', get: a => a.accountType === 'admin' ? tag('Administrateur', 'warn') : tag('Agent') },
+        { label: 'Habilitation', get: a => 'N' + a.clearance }, { label: 'Statut', get: a => state(a.status) },
+        { label: 'Accès', get: a => h('div', { class: 'row' },
+          a.id === BV.state.me ? button('Mot de passe', passwordForm, 'small') : button(BV.accountOf(a.id) ? 'Réinitialiser' : 'Créer', () => accountForm(a), 'small'),
+          a.id !== BV.state.me && BV.accountOf(a.id) ? button('Retirer', () => confirm('Retirer l’accès', `${a.codename} ne pourra plus se connecter. Son dossier est conservé.`, async () => {
+            if (!BV.keepsAnAdmin(null, a.id)) throw new Error('Au moins un administrateur doit conserver un accès.');
+            await BV.db.del('accounts', a.id); BV.state.accounts = await BV.db.all('accounts'); BV.notifyTabs();
+            await BV.log('compte', 'Accès retiré à ' + a.codename, { target: a.id });
+          }), 'small danger') : null) }
+      ], BV.agents())) : null,
+      BV.can('logs.view') ? panel('Registre des alertes', table([
+        { label: 'Date', cls: 'mono', get: a => stamp(a.ts) }, { label: 'Niveau', get: a => state(a.severity) },
+        { label: 'Alerte', get: a => h('div', {}, a.title, h('small', {}, a.detail)) },
+        { label: 'Acquittement', get: a => a.ackBy ? `${BV.codename(a.ackBy)} — ${stamp(a.ackAt)}` : button('Acquitter', async () => {
+          await BV.save(Object.assign({}, a, { ackBy: BV.state.me, ackAt: BV.now() }), BV.makeLog('sécurité', 'Alerte acquittée : ' + a.title)); BV.render();
+        }, 'small') }
+      ], BV.list('alert').sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, 50), { empty: 'Aucune alerte.' })) : null,
+      panel('Journal des connexions', logTable(logs.filter(l => l.category === 'connexion').slice(0, 50), 'Aucune connexion.')),
+      panel('Journal général', filtered({ placeholder: 'Événement, auteur', items: logs,
+        filters: [{ label: 'Catégorie', options: categories.map(c => [c, c]), get: l => l.category }],
+        match: l => `${l.action} ${l.actor ? BV.codename(l.actor) : ''}`,
+        render: list => logTable(list.slice(0, 100), 'Aucun événement.') })));
+  };
+})();
+
+'use strict';
+/* Amorçage, navigation, session et mode hors ligne. */
+(() => {
+  const { h, button, form, toast, pad } = BV.ui;
+  const NAV = [['tableau', 'Tableau de bord', 'Synthèse'], ['agents', 'Agents', 'Agents'], ['operations', 'Opérations', 'Opérations'],
+    ['communications', 'Communications', 'Messages'], ['archives', 'Archives', 'Archives'], ['organisation', 'Organisation'], ['securite', 'Sécurité']];
+  const root = document.getElementById('app');
+  let lastActivity = Date.now();
+  let installPrompt = null;
+
+  const field = (label, attrs) => { const input = h('input', Object.assign({ autocapitalize: 'off', spellcheck: 'false' }, attrs)); return [h('label', { class: 'field' }, h('span', {}, label), input), input]; };
+
+  function gate(title, subtitle, ...content) {
+    document.body.classList.remove('menu-open');
+    root.replaceChildren(h('main', { class: 'gate' }, h('div', { class: 'gate-box' },
+      h('div', { class: 'brand' }, 'BLACK VEIL'), h('div', { class: 'ref' }, 'SYSTÈME INTERNE DE RENSEIGNEMENT'),
+      h('h1', {}, title), h('p', {}, subtitle), content,
+      h('footer', {}, 'Simulation fictive · Données chiffrées et conservées sur cet appareil'))));
+  }
+
+  /* Formulaire de page (connexion, initialisation). */
+  function gateForm(fields, label, onSubmit) {
+    const error = h('p', { class: 'error', role: 'alert' });
+    const submit = h('button', { type: 'submit', class: 'btn primary wide' }, label);
+    return h('form', { novalidate: true, onsubmit: async e => {
+      e.preventDefault(); if (submit.disabled) return;
+      submit.disabled = true; submit.textContent = 'Traitement…'; error.textContent = '';
+      try { await onSubmit(); } catch (err) { console.error(err); error.textContent = err.message || 'Erreur.'; submit.disabled = false; submit.textContent = label; }
+    } }, fields, error, submit);
+  }
+
+  function setupScreen() {
+    const [f1, name] = field('Identité du Directeur (fictive)', { autocomplete: 'off' });
+    const [f2, codename] = field('Nom de code', { autocomplete: 'off' });
+    const [f3, login] = field('Identifiant de connexion', { autocomplete: 'username' });
+    const [f4, password] = field('Mot de passe (10 caractères minimum)', { type: 'password', autocomplete: 'new-password' });
+    const [f5, again] = field('Confirmation', { type: 'password', autocomplete: 'new-password' });
+    const demo = h('input', { type: 'checkbox', checked: true });
+    gate('Initialisation', 'Créez le compte administrateur de cet appareil. Aucun mot de passe par défaut n’existe, et aucune récupération n’est possible : conservez-le avec soin.',
+      gateForm([f1, f2, f3, f4, f5, h('div', { class: 'checks' }, h('label', {}, demo, h('span', {}, 'Charger des données de démonstration fictives')))], 'Initialiser le système', async () => {
+        if (!name.value.trim() || !codename.value.trim()) throw new Error('Identité et nom de code requis.');
+        if (!/^[a-z0-9._-]{3,32}$/.test(BV.normalizeLogin(login.value))) throw new Error('Identifiant : 3 à 32 caractères (a-z, 0-9, point, tiret).');
+        const problem = BV.checkPassword(password.value); if (problem) throw new Error(problem);
+        if (password.value !== again.value) throw new Error('Les mots de passe ne correspondent pas.');
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+        await BV.createInstance({ name: name.value.trim(), codename: codename.value.trim(), login: login.value, password: password.value, demo: demo.checked });
+        await BV.login(login.value, password.value);
+        location.hash = '#/tableau'; BV.render();
+      }),
+      button('Restaurer une sauvegarde', BV.importForm, 'ghost wide'));
+  }
+
+  function loginScreen() {
+    const [f1, login] = field('Identifiant', { autocomplete: 'username' });
+    const [f2, password] = field('Mot de passe', { type: 'password', autocomplete: 'current-password' });
+    gate('Authentification', 'Accès réservé aux comptes enregistrés. Les tentatives sont journalisées.',
+      gateForm([f1, f2], 'Ouvrir la session', async () => {
+        await BV.login(login.value, password.value);
+        lastActivity = Date.now();
+        if (!location.hash) location.hash = '#/tableau';
+        BV.render();
+      }));
+  }
+
+  const clock = h('time', { class: 'clock' });
+  function tick() {
+    const d = new Date();
+    clock.replaceChildren(h('span', {}, d.toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })),
+      h('b', {}, `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`));
+    if (BV.state.me && BV.settings() && Date.now() - lastActivity > BV.settings().autoLockMinutes * 60000) BV.endSession('Verrouillage automatique (inactivité)');
+  }
+
+  BV.endSession = async reason => {
+    document.querySelectorAll('dialog, .toast').forEach(d => d.remove());
+    await BV.logout(reason);
+    location.hash = '';
+    loginScreen();
+  };
+
+  BV.updateBadges = () => {
+    if (!BV.state.me) return;
+    const n = BV.list('message').filter(m => BV.canSeeMessage(m) && !m.readBy.includes(BV.state.me)).length;
+    document.querySelectorAll('[data-badge="communications"]').forEach(el => { el.textContent = n || ''; });
+  };
+
+  const navLink = (route, label, current) => h('a', { href: '#/' + route, class: route === current ? 'on' : '', 'aria-current': route === current ? 'page' : null,
+    onclick: () => document.body.classList.remove('menu-open') }, h('span', {}, label), route === 'communications' ? h('i', { 'data-badge': route }) : null);
+
+  let renderedHash = null, queue = Promise.resolve();
+  /* Les rendus sont sérialisés. */
+  BV.render = () => (queue = queue.then(draw).catch(e => { console.error(e); toast('Erreur d’affichage : ' + e.message, true); }));
+
+  async function draw() {
+    if (!BV.state.me) return (await BV.isInstalled()) ? loginScreen() : setupScreen();
+    const me = BV.me();
+    if (!me || me.status !== 'actif' || !BV.accountOf(me.id)) return BV.endSession('Session révoquée');
+    let [, route, param] = location.hash.split('/');
+    if (!NAV.some(n => n[0] === route)) route = 'tableau';
+    const view = BV.views[route === 'tableau' ? 'dashboard' : route](param);
+    const sameView = renderedHash === location.hash;
+    const scroll = sameView ? window.scrollY : 0;
+    renderedHash = location.hash;
+    root.replaceChildren(h('div', { class: 'shell' },
+      h('aside', { id: 'menu' },
+        h('div', { class: 'brand' }, 'BLACK VEIL', h('small', {}, 'DIFFUSION INTERNE')),
+        h('nav', { 'aria-label': 'Navigation principale' }, NAV.map(([r, l]) => navLink(r, l, route))),
+        h('div', { class: 'who' }, h('strong', {}, me.codename), h('span', {}, `${me.matricule} · ${BV.RANKS[me.rank]} · N${me.clearance}`),
+          button('Fermer la session', () => BV.endSession(), 'wide'),
+          installPrompt ? button('Installer l’application', async () => { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; BV.render(); }, 'wide ghost') : null)),
+      h('div', { class: 'scrim', onclick: () => document.body.classList.remove('menu-open') }),
+      h('header', { class: 'top' },
+        h('button', { type: 'button', class: 'btn menu-btn', 'aria-controls': 'menu', onclick: () => document.body.classList.toggle('menu-open') }, 'Menu'),
+        h('div', { class: 'session' }, h('span', { class: 'dot' }), 'LOCAL · CHIFFRÉ'), clock),
+      h('main', { class: 'content' }, view),
+      h('nav', { class: 'bottom', 'aria-label': 'Accès rapide' }, NAV.slice(0, 5).map(([r, , short]) => navLink(r, short, route)))));
+    tick(); BV.updateBadges();
+    window.scrollTo(0, scroll);
+  }
+
+  window.addEventListener('hashchange', () => {
+    if (!BV.state.me) return;
+    document.querySelectorAll('dialog').forEach(d => d.remove());
+    BV.render();
+  });
+  ['pointerdown', 'keydown', 'input', 'touchstart', 'scroll'].forEach(ev => window.addEventListener(ev, () => {
+    /* Après une mise en veille, le délai est vérifié avant de prolonger la session. */
+    tick(); lastActivity = Date.now();
+  }, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+  setInterval(tick, 1000);
+
+  /* Synchronisation entre onglets du même appareil uniquement. */
+  if (BV.channel) BV.channel.onmessage = async () => {
+    if (!BV.state.me) { if (!document.querySelector('dialog')) BV.render(); return; }
+    try { await BV.reload(); } catch (e) { BV.state.me = null; BV.state.key = null; location.hash = ''; }
+    if (!document.querySelector('dialog')) BV.render();
+  };
+
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; if (BV.state.me && !document.querySelector('dialog')) BV.render(); });
+
+  if (!window.isSecureContext || !window.crypto || !crypto.subtle || !window.indexedDB) {
+    gate('Environnement non pris en charge', 'Le chiffrement et le stockage local exigent une adresse HTTPS, localhost ou, sur ordinateur, la version autonome ouverte depuis un fichier.');
+    return;
+  }
+  if ('serviceWorker' in navigator && location.protocol !== 'file:' && !window.BV_STANDALONE)
+    navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service worker indisponible', e));
+  location.hash = '';
+  BV.render();
+})();
+
+</script>
+</body>
+</html>
